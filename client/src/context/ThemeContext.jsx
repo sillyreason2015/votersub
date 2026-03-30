@@ -7,7 +7,7 @@ export const useTheme = () => useContext(ThemeContext);
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState(() => {
     // 1. Check localStorage for saved preference
-    const saved = localStorage.getItem('guestpod-theme');
+    const saved = localStorage.getItem('votely-theme');
     if (saved === 'dark' || saved === 'light') return saved;
 
     // 2. Fall back to device/OS preference
@@ -23,7 +23,7 @@ export const ThemeProvider = ({ children }) => {
     } else {
       root.classList.remove('dark');
     }
-    localStorage.setItem('guestpod-theme', theme);
+    localStorage.setItem('votely-theme', theme);
   }, [theme]);
 
   // Listen for OS-level changes (only if user hasn't manually overridden)

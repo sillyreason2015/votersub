@@ -12,7 +12,7 @@ export const fetchCurrentUser = async () => {
 export const logout = async () => {
   try {
     await api.post('/auth/logout');
-    localStorage.removeItem('guestpod_token');
+    localStorage.removeItem('votely_token');
   } catch (err) {
     // logout error silenced
   }

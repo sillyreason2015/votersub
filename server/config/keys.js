@@ -15,10 +15,10 @@ module.exports = {
     callbackURL: process.env.MICROSOFT_CALLBACK_URL || '/auth/microsoft/callback',
   },
   session: {
-    secret: process.env.SESSION_SECRET || 'guestpod-fallback-session-secret',
+    secret: process.env.SESSION_SECRET || 'votely-fallback-session-secret',
   },
   jwt: {
-    secret: process.env.JWT_SECRET || 'guestpod-fallback-jwt-secret',
+    secret: process.env.JWT_SECRET || 'votely-fallback-jwt-secret',
     expiresIn: '7d',
   },
   clientURL: process.env.CLIENT_URL || 'https://votersub.org',

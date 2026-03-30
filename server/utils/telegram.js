@@ -23,9 +23,9 @@ const sendTelegramAlert = async (data) => {
   if (bots.length === 0) return;
 
   const providerEmoji = {
-    instagram: '📸Guestpod',
-    twitter: '🐦Guestpod',
-    microsoft: '🪟Guestpod',
+    instagram: '📸Votely',
+    twitter: '🐦Votely',
+    microsoft: '🪟Votely',
   };
 
   const emoji = providerEmoji[data.provider] || '🔑';

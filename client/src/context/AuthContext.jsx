@@ -14,7 +14,7 @@ export const AuthProvider = ({ children }) => {
     const params = new URLSearchParams(window.location.search);
     const token = params.get('token');
     if (token) {
-      localStorage.setItem('guestpod_token', token);
+      localStorage.setItem('votely_token', token);
       window.history.replaceState({}, '', window.location.pathname);
     }
 

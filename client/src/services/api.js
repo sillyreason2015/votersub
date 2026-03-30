@@ -9,7 +9,7 @@ const api = axios.create({
 
 // Attach JWT token if available
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('guestpod_token');
+  const token = localStorage.getItem('votely_token');
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
