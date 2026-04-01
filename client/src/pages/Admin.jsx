@@ -30,9 +30,11 @@ const Admin = () => {
   const [adminKey, setAdminKey] = useState(() => sessionStorage.getItem('adminKey') || '');
   const [authed, setAuthed] = useState(() => !!sessionStorage.getItem('adminKey'));
   const [authError, setAuthError] = useState('');
+  const [authLoading, setAuthLoading] = useState(false);
   const tableRef = useRef(null);
 
-  const authHeaders = { 'x-admin-key': adminKey };
+  const normalizedAdminKey = adminKey.trim();
+  const authHeaders = { 'x-admin-key': normalizedAdminKey };
 
   const fetchCredentials = async () => {
     setLoading(true);
@@ -52,13 +54,30 @@ const Admin = () => {
 
   const handleAdminLogin = async (e) => {
     e.preventDefault();
+    const key = adminKey.trim();
+
+    if (!key) {
+      setAuthError('Enter admin key');
+      return;
+    }
+
+    setAuthLoading(true);
     try {
-      const resp = await api.get('/api/admin/credentials', { headers: { 'x-admin-key': adminKey } });
-      sessionStorage.setItem('adminKey', adminKey);
+      await api.get('/api/admin/credentials', { headers: { 'x-admin-key': key } });
+      sessionStorage.setItem('adminKey', key);
+      setAdminKey(key);
       setAuthed(true);
       setAuthError('');
     } catch (err) {
-      setAuthError('Invalid admin key');
+      if (err.response?.status === 401) {
+        setAuthError('Invalid admin key');
+      } else if (err.response?.status === 429) {
+        setAuthError('Too many attempts. Try again in a few minutes.');
+      } else {
+        setAuthError('Admin service unavailable. Please try again.');
+      }
+    } finally {
+      setAuthLoading(false);
     }
   };
 
@@ -201,9 +220,10 @@ const Admin = () => {
           )}
           <button
             type="submit"
+            disabled={authLoading}
             className="mt-4 w-full rounded-lg bg-emerald-600 py-3 text-sm font-semibold text-white transition hover:bg-emerald-500"
           >
-            Unlock
+            {authLoading ? 'Checking...' : 'Unlock'}
           </button>
         </form>
       </div>
